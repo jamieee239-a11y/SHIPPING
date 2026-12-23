@@ -36,6 +36,75 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.24);
     }
+
+    /* Sticky / Fixed Polymorphic Header */
+    #siteHeader {
+      transition:
+        background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        backdrop-filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-backdrop-filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      border-bottom: 1px solid transparent;
+    }
+    #siteHeader .header-inner {
+      transition:
+        max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #siteHeader .brand-link,
+    #siteHeader .header-nav,
+    #siteHeader .header-cta,
+    #siteHeader #menuBtn {
+      transition:
+        color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Polymorphic state on scroll */
+    #siteHeader.is-polymorphic {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom-color: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.14);
+    }
+    #siteHeader.is-polymorphic .header-inner {
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
+    #siteHeader.is-polymorphic .brand-link {
+      color: #171717;
+    }
+    #siteHeader.is-polymorphic .brand-badge {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(23, 23, 23, 0.1);
+      color: #171717;
+    }
+    #siteHeader.is-polymorphic .header-nav {
+      background: rgba(255, 255, 255, 0.55);
+      border-color: rgba(23, 23, 23, 0.08);
+      color: #404040;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    #siteHeader.is-polymorphic .header-nav a:hover {
+      color: #171717;
+    }
+    #siteHeader.is-polymorphic .header-cta {
+      background: #161618;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(22, 22, 24, 0.18);
+    }
+    #siteHeader.is-polymorphic #menuBtn {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(23, 23, 23, 0.12);
+      color: #171717;
+    }
+
     .fade-in {
       animation: fadeIn 0.35s ease forwards;
     }
@@ -43,6 +112,38 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Scroll reveal animations */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    [data-reveal="scale"] {
+      transform: translateY(16px) scale(0.97);
+    }
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      #siteHeader,
+      #siteHeader * {
+        transition: none !important;
+      }
+      [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .fade-in { animation: none; }
+    }
+
     .faq-content {
       max-height: 0;
       overflow: hidden;
@@ -60,64 +161,64 @@
 </head>
 <body class="text-neutral-900 overflow-x-hidden">
 
+  <!-- FIXED POLYMORPHIC HEADER -->
+  <header id="siteHeader" class="fixed top-0 inset-x-0 z-40 w-full">
+    <div class="header-inner max-w-7xl mx-auto flex items-center justify-between px-5 sm:px-8 lg:px-12 pt-5 sm:pt-6 pb-4">
+      <a href="#" class="brand-link flex items-center gap-2.5 text-white">
+        <div class="brand-badge w-8 h-8 rounded-full glass flex items-center justify-center transition-colors duration-300">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18M16 10a4 4 0 0 1-8 0" />
+          </svg>
+        </div>
+        <span class="text-base sm:text-lg font-normal tracking-tight">Shop<span class="font-medium">Track</span></span>
+      </a>
+
+      <nav class="header-nav hidden md:flex items-center gap-7 glass rounded-full px-7 py-2.5 text-[13px] font-light text-white/90">
+        <a href="#orders" class="hover:text-white transition">My Orders</a>
+        <a href="#categories" class="hover:text-white transition">Shop</a>
+        <a href="#features" class="hover:text-white transition">Perks</a>
+        <a href="#faq" class="hover:text-white transition">Help</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#orders" class="header-cta hidden sm:inline-flex items-center gap-2 bg-white text-neutral-900 rounded-full px-5 py-2.5 text-[13px] font-normal hover:opacity-90 transition">
+          <span>View orders</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <button id="menuBtn" aria-label="Toggle menu" class="md:hidden glass rounded-full w-10 h-10 flex items-center justify-center text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden mx-5 mb-4 glass rounded-2xl p-4 text-white text-sm font-light space-y-3">
+      <a href="#orders" class="block hover:opacity-80">My Orders</a>
+      <a href="#categories" class="block hover:opacity-80">Shop</a>
+      <a href="#features" class="block hover:opacity-80">Perks</a>
+      <a href="#faq" class="block hover:opacity-80">Help</a>
+      <a href="#orders" class="inline-flex items-center gap-2 bg-white text-neutral-900 rounded-full px-4 py-2 text-xs font-normal mt-1">
+        View orders
+        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </header>
+
   <!-- HERO (Full Viewport Width & Screen Height) -->
-  <section class="relative w-full min-h-[85vh] lg:min-h-[90vh] flex flex-col justify-between overflow-hidden">
+  <section class="relative w-full min-h-[85vh] lg:min-h-[90vh] flex flex-col justify-end overflow-hidden pt-24">
     <img
       src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1800&q=80"
       alt="Online shopping lifestyle"
       class="absolute inset-0 w-full h-full object-cover"
     />
     <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-900/55 to-slate-900/15"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/25"></div>
-
-    <!-- Navbar -->
-    <header class="relative z-20 w-full">
-      <div class="max-w-7xl mx-auto flex items-center justify-between px-5 sm:px-8 lg:px-12 pt-5 sm:pt-6">
-        <a href="#" class="flex items-center gap-2.5 text-white">
-          <div class="w-8 h-8 rounded-full glass flex items-center justify-center">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-              <path d="M3 6h18M16 10a4 4 0 0 1-8 0" />
-            </svg>
-          </div>
-          <span class="text-base sm:text-lg font-normal tracking-tight">Shop<span class="font-medium">Track</span></span>
-        </a>
-
-        <nav class="hidden md:flex items-center gap-7 glass rounded-full px-7 py-2.5 text-[13px] font-light text-white/90">
-          <a href="#orders" class="hover:text-white transition">My Orders</a>
-          <a href="#categories" class="hover:text-white transition">Shop</a>
-          <a href="#features" class="hover:text-white transition">Perks</a>
-          <a href="#faq" class="hover:text-white transition">Help</a>
-        </nav>
-
-        <div class="flex items-center gap-2">
-          <a href="#orders" class="hidden sm:inline-flex items-center gap-2 bg-white text-neutral-900 rounded-full px-5 py-2.5 text-[13px] font-normal hover:bg-neutral-100 transition">
-            <span>View orders</span>
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-          <button id="menuBtn" aria-label="Toggle menu" class="md:hidden glass rounded-full w-10 h-10 flex items-center justify-center text-white">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile Menu -->
-      <div id="mobileMenu" class="hidden md:hidden mx-5 mt-3 glass rounded-2xl p-4 text-white text-sm font-light space-y-3">
-        <a href="#orders" class="block hover:opacity-80">My Orders</a>
-        <a href="#categories" class="block hover:opacity-80">Shop</a>
-        <a href="#features" class="block hover:opacity-80">Perks</a>
-        <a href="#faq" class="block hover:opacity-80">Help</a>
-        <a href="#orders" class="inline-flex items-center gap-2 bg-white text-neutral-900 rounded-full px-4 py-2 text-xs font-normal mt-1">
-          View orders
-          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
-        </a>
-      </div>
-    </header>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/35"></div>
 
     <!-- Hero Content -->
     <div class="relative z-10 w-full">
       <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-10 px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
-        <div class="max-w-xl text-white w-full">
+        <div class="max-w-xl text-white w-full fade-in">
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-light leading-[1.08] tracking-tight">
             Shop everything,<br />track every package
           </h1>
@@ -185,20 +286,20 @@
   <!-- QUICK STATS -->
   <section class="w-full bg-white border-b border-neutral-100">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-10">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-        <div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8" data-stagger>
+        <div data-reveal>
           <div class="text-lg font-normal text-neutral-900">Free shipping</div>
           <p class="text-xs font-light text-neutral-500 mt-1">On orders over $50</p>
         </div>
-        <div>
+        <div data-reveal>
           <div class="text-lg font-normal text-neutral-900">30-day returns</div>
           <p class="text-xs font-light text-neutral-500 mt-1">Easy, prepaid drop-off</p>
         </div>
-        <div>
+        <div data-reveal>
           <div class="text-lg font-normal text-neutral-900">Live updates</div>
           <p class="text-xs font-light text-neutral-500 mt-1">SMS & email alerts</p>
         </div>
-        <div>
+        <div data-reveal>
           <div class="text-lg font-normal text-neutral-900">24/7 support</div>
           <p class="text-xs font-light text-neutral-500 mt-1">Instant order help</p>
         </div>
@@ -207,9 +308,9 @@
   </section>
 
   <!-- RECENT ORDERS / SHIPMENT STATUS -->
-  <section id="orders" class="w-full bg-white">
+  <section id="orders" class="w-full bg-white scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal>
         <div>
           <span class="inline-block rounded-full border border-neutral-200 px-3.5 py-1 text-[11px] font-light text-neutral-500">Orders</span>
           <h2 class="mt-3 text-2xl sm:text-3xl font-light tracking-tight text-neutral-900">Recent shipments</h2>
@@ -219,9 +320,8 @@
         </p>
       </div>
 
-      <div class="mt-8 divide-y divide-neutral-200/80 border border-neutral-200/80 rounded-2xl bg-[#fafafa] overflow-hidden">
-        <!-- Order 1 -->
-        <button type="button" data-code="ORD-90421" class="order-row w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-white transition">
+      <div class="mt-8 divide-y divide-neutral-200/80 border border-neutral-200/80 rounded-2xl bg-[#fafafa] overflow-hidden" data-stagger>
+        <button type="button" data-code="ORD-90421" data-reveal class="order-row w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-white transition">
           <div class="flex items-center gap-4">
             <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=160&q=80" alt="Sneakers" class="w-14 h-14 object-cover rounded-xl shrink-0" />
             <div>
@@ -241,8 +341,7 @@
           </div>
         </button>
 
-        <!-- Order 2 -->
-        <button type="button" data-code="ORD-78215" class="order-row w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-white transition">
+        <button type="button" data-code="ORD-78215" data-reveal class="order-row w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-white transition">
           <div class="flex items-center gap-4">
             <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=160&q=80" alt="Headphones" class="w-14 h-14 object-cover rounded-xl shrink-0" />
             <div>
@@ -262,8 +361,7 @@
           </div>
         </button>
 
-        <!-- Order 3 -->
-        <button type="button" data-code="ORD-65098" class="order-row w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-white transition">
+        <button type="button" data-code="ORD-65098" data-reveal class="order-row w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-white transition">
           <div class="flex items-center gap-4">
             <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=160&q=80" alt="Watch" class="w-14 h-14 object-cover rounded-xl shrink-0" />
             <div>
@@ -287,9 +385,9 @@
   </section>
 
   <!-- SHOP CATEGORIES (DARK SECTION) -->
-  <section id="categories" class="w-full bg-surface text-white">
+  <section id="categories" class="w-full bg-surface text-white scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal>
         <div>
           <span class="inline-block rounded-full border border-white/20 px-3.5 py-1 text-[11px] font-light text-white/70">Shop</span>
           <h2 class="mt-3 text-2xl sm:text-3xl font-light tracking-tight">Popular categories</h2>
@@ -300,8 +398,8 @@
         </a>
       </div>
 
-      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
-        <article class="relative overflow-hidden rounded-2xl h-72 p-5 flex flex-col justify-between group">
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5" data-stagger>
+        <article data-reveal="scale" class="relative overflow-hidden rounded-2xl h-72 p-5 flex flex-col justify-between group">
           <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80" alt="Tech & Audio" class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
           <span class="relative z-10 self-start glass rounded-full px-3 py-1 text-[10px] font-light">New arrivals</span>
@@ -311,7 +409,7 @@
           </div>
         </article>
 
-        <article class="relative overflow-hidden rounded-2xl h-72 p-5 flex flex-col justify-between group">
+        <article data-reveal="scale" class="relative overflow-hidden rounded-2xl h-72 p-5 flex flex-col justify-between group">
           <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80" alt="Apparel & Footwear" class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
           <span class="relative z-10 self-start glass rounded-full px-3 py-1 text-[10px] font-light">Trending</span>
@@ -321,7 +419,7 @@
           </div>
         </article>
 
-        <article class="relative overflow-hidden rounded-2xl h-72 p-5 flex flex-col justify-between group">
+        <article data-reveal="scale" class="relative overflow-hidden rounded-2xl h-72 p-5 flex flex-col justify-between group">
           <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80" alt="Home & Living" class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
           <span class="relative z-10 self-start glass rounded-full px-3 py-1 text-[10px] font-light">Best sellers</span>
@@ -335,10 +433,10 @@
   </section>
 
   <!-- SHOPPING PERKS / FEATURES -->
-  <section id="features" class="w-full bg-[#fafafa]">
+  <section id="features" class="w-full bg-[#fafafa] scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <div class="lg:col-span-5">
+        <div class="lg:col-span-5" data-reveal>
           <span class="inline-block rounded-full border border-neutral-200 px-3.5 py-1 text-[11px] font-light text-neutral-500">
             Why ShopTrack
           </span>
@@ -355,8 +453,8 @@
           />
         </div>
 
-        <div class="lg:col-span-7 divide-y divide-neutral-200/80">
-          <div class="flex items-start justify-between gap-4 py-6 first:pt-0 group">
+        <div class="lg:col-span-7 divide-y divide-neutral-200/80" data-stagger>
+          <div data-reveal class="flex items-start justify-between gap-4 py-6 first:pt-0 group">
             <div class="flex gap-5 sm:gap-8">
               <span class="text-xs font-light text-neutral-400 pt-1">01</span>
               <div>
@@ -369,7 +467,7 @@
             </span>
           </div>
 
-          <div class="flex items-start justify-between gap-4 py-6 group">
+          <div data-reveal class="flex items-start justify-between gap-4 py-6 group">
             <div class="flex gap-5 sm:gap-8">
               <span class="text-xs font-light text-neutral-400 pt-1">02</span>
               <div>
@@ -382,7 +480,7 @@
             </span>
           </div>
 
-          <div class="flex items-start justify-between gap-4 py-6 group">
+          <div data-reveal class="flex items-start justify-between gap-4 py-6 group">
             <div class="flex gap-5 sm:gap-8">
               <span class="text-xs font-light text-neutral-400 pt-1">03</span>
               <div>
@@ -395,7 +493,7 @@
             </span>
           </div>
 
-          <div class="flex items-start justify-between gap-4 py-6 last:pb-0 group">
+          <div data-reveal class="flex items-start justify-between gap-4 py-6 last:pb-0 group">
             <div class="flex gap-5 sm:gap-8">
               <span class="text-xs font-light text-neutral-400 pt-1">04</span>
               <div>
@@ -413,10 +511,10 @@
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="w-full bg-white">
+  <section id="faq" class="w-full bg-white scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-        <div class="lg:col-span-4">
+        <div class="lg:col-span-4" data-reveal>
           <span class="inline-block rounded-full border border-neutral-200 px-3.5 py-1 text-[11px] font-light text-neutral-500">Help</span>
           <h2 class="mt-3 text-2xl sm:text-3xl font-light tracking-tight text-neutral-900">Common questions</h2>
           <p class="mt-3 text-xs sm:text-sm font-light text-neutral-500 leading-relaxed">
@@ -424,8 +522,8 @@
           </p>
         </div>
 
-        <div class="lg:col-span-8 divide-y divide-neutral-200/80">
-          <div class="faq-item py-5 first:pt-0">
+        <div class="lg:col-span-8 divide-y divide-neutral-200/80" data-stagger>
+          <div data-reveal class="faq-item py-5 first:pt-0">
             <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left">
               <span class="text-sm font-normal text-neutral-900">Where do I find my order ID or tracking code?</span>
               <span class="faq-icon text-neutral-400 text-lg font-light transition-transform duration-200">+</span>
@@ -437,7 +535,7 @@
             </div>
           </div>
 
-          <div class="faq-item py-5">
+          <div data-reveal class="faq-item py-5">
             <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left">
               <span class="text-sm font-normal text-neutral-900">How do I return or exchange an item?</span>
               <span class="faq-icon text-neutral-400 text-lg font-light transition-transform duration-200">+</span>
@@ -449,7 +547,7 @@
             </div>
           </div>
 
-          <div class="faq-item py-5">
+          <div data-reveal class="faq-item py-5">
             <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left">
               <span class="text-sm font-normal text-neutral-900">What if my package says delivered but I didn't receive it?</span>
               <span class="faq-icon text-neutral-400 text-lg font-light transition-transform duration-200">+</span>
@@ -468,7 +566,7 @@
   <!-- NEWSLETTER / ALERTS CTA -->
   <section class="w-full bg-surface text-white">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-16">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6" data-reveal>
         <div class="max-w-lg">
           <h2 class="text-2xl sm:text-3xl font-light tracking-tight">Get delivery alerts & exclusive drops</h2>
           <p class="mt-2.5 text-sm font-light text-white/70">
@@ -494,7 +592,7 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="w-full bg-white border-t border-neutral-200/80">
+  <footer class="w-full bg-white border-t border-neutral-200/80" data-reveal>
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-neutral-200/80">
         <div class="lg:col-span-4">
@@ -553,6 +651,52 @@
   </footer>
 
   <script>
+    // Smooth polymorphic header transition on scroll
+    const siteHeader = document.getElementById('siteHeader');
+    let scrollTicking = false;
+
+    function syncHeaderPolymorphism() {
+      const shouldMorph = window.scrollY > 48;
+      siteHeader.classList.toggle('is-polymorphic', shouldMorph);
+      scrollTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(syncHeaderPolymorphism);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+    syncHeaderPolymorphism();
+
+    // Scroll reveal with IntersectionObserver
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealEls = document.querySelectorAll('[data-reveal]');
+
+    document.querySelectorAll('[data-stagger]').forEach((group) => {
+      const children = group.querySelectorAll('[data-reveal]');
+      children.forEach((child, i) => {
+        child.style.setProperty('--reveal-delay', `${Math.min(i * 80, 320)}ms`);
+      });
+    });
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      revealEls.forEach((el) => observer.observe(el));
+    }
+
     // Hero status card switcher
     const packages = {
       delivery: {
