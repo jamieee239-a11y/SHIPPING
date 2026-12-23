@@ -297,26 +297,73 @@
       <div class="text-[11px] uppercase tracking-wider text-neutral-400 mb-4">Timeline</div>
       <ol id="timeline" class="space-y-4 border-l border-neutral-200 ml-2 pl-5"></ol>
     </section>
+
+    <!-- Fees To Be Paid (Admin-updatable, under Timeline card) -->
+    <section class="bg-white border border-neutral-200 rounded-2xl p-6 space-y-4" data-reveal>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-neutral-400">Fees to be paid</div>
+          <div class="flex flex-wrap items-baseline gap-3 mt-1">
+            <span id="feeAmount" class="text-2xl font-normal text-neutral-900"></span>
+            <span id="feePaymentStatus" class="rounded-full px-2.5 py-0.5 text-[11px] font-normal"></span>
+          </div>
+          <p id="feeNote" class="text-xs font-light text-neutral-500 mt-1"></p>
+        </div>
+        <button id="toggleAdminFeeBtn" type="button" class="rounded-full border border-neutral-200 px-4 py-1.5 text-xs font-light text-neutral-700 hover:bg-neutral-50 transition">
+          Admin: Update fee
+        </button>
+      </div>
+
+      <form id="adminFeeForm" class="hidden pt-4 border-t border-neutral-100 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+        <div class="sm:col-span-3">
+          <label for="feeCurrencyInput" class="block text-[11px] text-neutral-400 mb-1">Currency</label>
+          <input id="feeCurrencyInput" type="text" maxlength="6" class="w-full rounded-xl border border-neutral-200 px-3 py-2 text-xs focus:outline-none focus:border-accent" />
+        </div>
+        <div class="sm:col-span-3">
+          <label for="feeValueInput" class="block text-[11px] text-neutral-400 mb-1">Amount due</label>
+          <input id="feeValueInput" type="number" step="0.01" min="0" class="w-full rounded-xl border border-neutral-200 px-3 py-2 text-xs focus:outline-none focus:border-accent" />
+        </div>
+        <div class="sm:col-span-3">
+          <label for="feeStatusSelect" class="block text-[11px] text-neutral-400 mb-1">Payment status</label>
+          <select id="feeStatusSelect" class="w-full rounded-xl border border-neutral-200 px-3 py-2 text-xs bg-white focus:outline-none focus:border-accent">
+            <option value="Pending">Pending</option>
+            <option value="Due on delivery">Due on delivery</option>
+            <option value="Paid">Paid</option>
+            <option value="Waived">Waived</option>
+          </select>
+        </div>
+        <div class="sm:col-span-3 flex gap-2">
+          <button type="submit" class="w-full rounded-xl bg-neutral-900 text-white px-4 py-2 text-xs font-normal hover:bg-neutral-800 transition">
+            Save fee
+          </button>
+        </div>
+        <div class="sm:col-span-12">
+          <label for="feeNoteInput" class="block text-[11px] text-neutral-400 mb-1">Admin breakdown / note</label>
+          <input id="feeNoteInput" type="text" placeholder="e.g. Customs clearance + handling" class="w-full rounded-xl border border-neutral-200 px-3 py-2 text-xs focus:outline-none focus:border-accent" />
+        </div>
+      </form>
+    </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- MINIMAL FOOTER -->
   <footer class="w-full bg-white border-t border-neutral-200 mt-10">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-light text-neutral-500">
+    <div class="max-w-4xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-light text-neutral-500">
       <div class="flex items-center gap-2 text-neutral-900">
         <span class="font-normal">Shop<span class="font-medium">Track</span></span>
         <span class="text-neutral-300">·</span>
-        <span class="text-neutral-400 text-[11px]">© 2026 ShopTrack</span>
+        <span class="text-[11px] text-neutral-400">© 2026 ShopTrack</span>
       </div>
       <div class="flex items-center gap-6">
         <a href="index.html" class="hover:text-neutral-900 transition">Home</a>
         <a href="index.html#orders" class="hover:text-neutral-900 transition">My Orders</a>
-        <a href="index.html#faq" class="hover:text-neutral-900 transition">Help</a>
+        <a href="#lookup" class="hover:text-neutral-900 transition">Track</a>
       </div>
     </div>
   </footer>
 
   <script>
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const STORAGE_KEY = 'shoptrack_admin_fees_v1';
 
     // Polymorphic header + scroll progress
     const siteHeader = document.getElementById('siteHeader');
@@ -364,6 +411,7 @@
         eta: 'ETA: Today, by 5:00 PM',
         progress: 92,
         progressLabel: 'Final-mile courier active',
+        fee: { currency: '$', amount: 18.50, status: 'Due on delivery', note: 'Local handling & doorstep fee (admin managed)' },
         sender: { name: 'Apex Footwear', address: '420 Industrial Pkwy, Newark, NJ', contact: '+1 (973) 555-0148 · dispatch@apexfootwear.example' },
         receiver: { name: 'Alex Morgan', address: '184 Bedford Ave, Apt 4B, Brooklyn, NY', contact: '+1 (917) 555-0194 · alex.morgan@example.com' },
         photo: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80',
@@ -385,6 +433,7 @@
         eta: 'ETA: Dec 26, 2026',
         progress: 64,
         progressLabel: 'Linehaul transit to destination hub',
+        fee: { currency: '$', amount: 42.00, status: 'Pending', note: 'Customs & import assessment (admin managed)' },
         sender: { name: 'SoundCraft Direct', address: '910 W Fulton Market, Chicago, IL', contact: '+1 (312) 555-0172 · logistics@soundcraft.example' },
         receiver: { name: 'Jordan Lee', address: '55 Marin Blvd, Suite 902, Jersey City, NJ', contact: '+1 (201) 555-0128 · jordan.lee@example.com' },
         photo: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80',
@@ -406,6 +455,7 @@
         eta: 'Delivered Dec 21, 2026',
         progress: 100,
         progressLabel: 'Completed and signed',
+        fee: { currency: '$', amount: 0.00, status: 'Paid', note: 'Cleared prior to dispatch' },
         sender: { name: 'Atelier Timepieces', address: '210 Newbury St, Boston, MA', contact: '+1 (617) 555-0155 · orders@atelierwatches.example' },
         receiver: { name: 'Samira Patel', address: '340 E 46th St, Apt 12A, New York, NY', contact: '+1 (646) 555-0181 · samira.patel@example.com' },
         photo: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80',
@@ -422,7 +472,45 @@
       },
     };
 
+    function loadSavedFees() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveFeeOverride(code, feeObj) {
+      const all = loadSavedFees();
+      all[code] = feeObj;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+      } catch (_) {}
+    }
+
+    let activeCode = 'ORD-90421';
     let map, marker, line;
+
+    function renderFeeUI(fee) {
+      const num = Number(fee.amount || 0);
+      document.getElementById('feeAmount').textContent = `${fee.currency || '$'}${num.toFixed(2)}`;
+      document.getElementById('feeNote').textContent = fee.note || 'Awaiting admin fee update';
+
+      const statusEl = document.getElementById('feePaymentStatus');
+      statusEl.textContent = fee.status;
+      const styles = {
+        Paid: 'bg-emerald-50 text-emerald-700',
+        Waived: 'bg-neutral-100 text-neutral-600',
+        'Due on delivery': 'bg-blue-50 text-accent',
+        Pending: 'bg-amber-50 text-amber-700',
+      };
+      statusEl.className = `rounded-full px-2.5 py-0.5 text-[11px] font-normal ${styles[fee.status] || 'bg-neutral-100 text-neutral-700'}`;
+
+      document.getElementById('feeCurrencyInput').value = fee.currency || '$';
+      document.getElementById('feeValueInput').value = num.toFixed(2);
+      document.getElementById('feeStatusSelect').value = fee.status || 'Pending';
+      document.getElementById('feeNoteInput').value = fee.note || '';
+    }
 
     function setProof(mode) {
       const photo = document.getElementById('proofPhoto');
@@ -449,6 +537,7 @@
     function render(raw) {
       const code = raw.trim().toUpperCase();
       if (!code) return;
+      activeCode = code;
 
       const s = shipments[code] || {
         status: 'In transit',
@@ -457,6 +546,7 @@
         eta: 'ETA: 2–4 business days',
         progress: 50,
         progressLabel: 'In transit to regional hub',
+        fee: { currency: '$', amount: 0, status: 'Pending', note: 'Pending admin assessment' },
         sender: { name: 'ShopTrack Hub', address: '100 Market St, Philadelphia, PA', contact: '+1 (215) 555-0133 · hub@shoptrack.example' },
         receiver: { name: 'Recipient', address: '450 Flatbush Ave, Brooklyn, NY', contact: '+1 (718) 555-0160 · recipient@example.com' },
         photo: 'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=900&q=80',
@@ -467,6 +557,9 @@
         dest: [40.6782, -73.9442],
         timeline: [{ time: 'Today', text: 'In transit — Regional Hub' }],
       };
+
+      const savedFees = loadSavedFees();
+      const effectiveFee = savedFees[code] || s.fee;
 
       const panel = document.getElementById('contentPanel');
       panel.classList.remove('fade-in');
@@ -521,9 +614,29 @@
         </li>
       `).join('');
 
+      renderFeeUI(effectiveFee);
+
       panel.classList.add('fade-in');
       history.replaceState(null, '', `?code=${encodeURIComponent(code)}`);
     }
+
+    // Admin fee form controls
+    document.getElementById('toggleAdminFeeBtn').addEventListener('click', () => {
+      document.getElementById('adminFeeForm').classList.toggle('hidden');
+    });
+
+    document.getElementById('adminFeeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const updated = {
+        currency: (document.getElementById('feeCurrencyInput').value || '$').trim(),
+        amount: Math.max(0, Number(document.getElementById('feeValueInput').value || 0)),
+        status: document.getElementById('feeStatusSelect').value,
+        note: document.getElementById('feeNoteInput').value.trim(),
+      };
+      saveFeeOverride(activeCode, updated);
+      renderFeeUI(updated);
+      document.getElementById('adminFeeForm').classList.add('hidden');
+    });
 
     document.getElementById('trackForm').addEventListener('submit', (e) => {
       e.preventDefault();
