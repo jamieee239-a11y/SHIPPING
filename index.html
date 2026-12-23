@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopTrack — Shop & Track Your Orders</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            accent: '#3371B8',
+            surface: '#161618',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ededef;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-content {
+      max-height: 200px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="py-3 px-3 sm:py-6 sm:px-6 text-neutral-900">
+
+  <div class="max-w-[1120px] mx-auto space-y-4">
+
+    <!-- HERO -->
+    <section class="relative overflow-hidden rounded-3xl min-h-[540px] sm:min-h-[580px] flex flex-col justify-between">
+      <img
+        src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1800&q=80"
+        alt="Online shopping lifestyle"
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-900/55 to-slate-900/15"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/20"></div>
+
+      <!-- Navbar -->
+      <header class="relative z-20 flex items-center justify-between px-5 sm:px-9 pt-5">
+        <a href="#" class="flex items-center gap-2.5 text-white">
+          <div class="w-7 h-7 rounded-full glass flex items-center justify-center">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18M16 10a4 4 0 0 1-8 0" />
+            </svg>
+          </div>
+          <span class="text-base font-normal tracking-tight">Shop<span class="font-medium">Track</span></span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 glass rounded-full px-6 py-2 text-[13px] font-light text-white/90">
+          <a href="#orders" class="hover:text-white transition">My Orders</a>
+          <a href="#categories" class="hover:text-white transition">Shop</a>
+          <a href="#features" class="hover:text-white transition">Perks</a>
+          <a href="#faq" class="hover:text-white transition">Help</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="#orders" class="hidden sm:inline-flex items-center gap-2 bg-white text-neutral-900 rounded-full px-5 py-2 text-[13px] font-normal hover:bg-neutral-100 transition">
+            <span>View orders</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <button id="menuBtn" aria-label="Toggle menu" class="md:hidden glass rounded-full w-9 h-9 flex items-center justify-center text-white">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden md:hidden relative z-20 mx-5 mt-3 glass rounded-2xl p-4 text-white text-sm font-light space-y-3">
+        <a href="#orders" class="block hover:opacity-80">My Orders</a>
+        <a href="#categories" class="block hover:opacity-80">Shop</a>
+        <a href="#features" class="block hover:opacity-80">Perks</a>
+        <a href="#faq" class="block hover:opacity-80">Help</a>
+        <a href="#orders" class="inline-flex items-center gap-2 bg-white text-neutral-900 rounded-full px-4 py-2 text-xs font-normal mt-1">
+          View orders
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8 px-5 sm:px-9 py-10">
+        <div class="max-w-lg text-white w-full">
+          <h1 class="text-3xl sm:text-5xl font-light leading-[1.1] tracking-tight">
+            Shop everything,<br />track every package
+          </h1>
+          <p class="mt-4 text-sm sm:text-base font-light text-white/80 max-w-sm leading-relaxed">
+            Check live delivery status, manage returns, and discover everyday essentials—all in one place.
+          </p>
+
+          <!-- Order / Tracking Code Search Form -->
+          <form id="trackingForm" class="mt-7 max-w-md">
+            <div class="glass rounded-full p-1.5 pl-4 flex items-center gap-2 focus-within:border-white/50 transition">
+              <svg class="w-4 h-4 text-white/70 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                id="trackingInput"
+                type="text"
+                placeholder="Order ID or tracking code"
+                class="w-full bg-transparent text-[13px] font-light text-white placeholder-white/60 focus:outline-none py-1.5"
+                autocomplete="off"
+              />
+              <button
+                type="submit"
+                class="bg-white text-neutral-900 rounded-full px-5 py-2 text-xs font-normal hover:bg-neutral-100 transition shrink-0"
+              >
+                Track
+              </button>
+            </div>
+          </form>
+
+          <!-- Tracking Result Card -->
+          <div id="trackingResult" class="hidden mt-4 max-w-md glass rounded-2xl p-4 text-white fade-in"></div>
+        </div>
+
+        <!-- Active Package Preview Card -->
+        <div id="packagePreview" class="glass rounded-2xl p-2.5 flex items-center gap-4 text-white w-full sm:max-w-[330px] fade-in">
+          <img
+            id="pkgImg"
+            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80"
+            alt="Package item"
+            class="w-20 h-20 object-cover rounded-xl shrink-0"
+          />
+          <div class="pr-2 min-w-0">
+            <div id="pkgTitle" class="text-sm font-normal truncate">Running Sneakers</div>
+            <div id="pkgStatus" class="text-xs font-light text-white/75 mt-0.5">Out for delivery</div>
+            <div id="pkgTime" class="text-sm font-normal mt-2">Today, by 5:00 PM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Filter Pills -->
+      <div class="relative z-10 flex items-center justify-between px-5 sm:px-9 pb-5">
+        <div class="flex flex-wrap items-center gap-2" id="statusTabs">
+          <button data-pkg="delivery" class="pkg-btn glass bg-white/25 rounded-full px-4 py-1.5 text-xs font-light text-white transition">Out for delivery</button>
+          <button data-pkg="transit" class="pkg-btn glass rounded-full px-4 py-1.5 text-xs font-light text-white/85 hover:bg-white/20 transition">In transit</button>
+          <button data-pkg="packed" class="pkg-btn glass rounded-full px-4 py-1.5 text-xs font-light text-white/85 hover:bg-white/20 transition">Packed</button>
+          <button data-pkg="delivered" class="pkg-btn glass rounded-full px-4 py-1.5 text-xs font-light text-white/85 hover:bg-white/20 transition">Delivered</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK STATS -->
+    <section class="bg-white rounded-3xl px-6 sm:px-9 py-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div>
+          <div class="text-lg font-normal text-neutral-900">Free shipping</div>
+          <p class="text-xs font-light text-neutral-500 mt-0.5">On orders over $50</p>
+        </div>
+        <div>
+          <div class="text-lg font-normal text-neutral-900">30-day returns</div>
+          <p class="text-xs font-light text-neutral-500 mt-0.5">Easy, prepaid drop-off</p>
+        </div>
+        <div>
+          <div class="text-lg font-normal text-neutral-900">Live updates</div>
+          <p class="text-xs font-light text-neutral-500 mt-0.5">SMS & email alerts</p>
+        </div>
+        <div>
+          <div class="text-lg font-normal text-neutral-900">24/7 support</div>
+          <p class="text-xs font-light text-neutral-500 mt-0.5">Instant order help</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECENT ORDERS / SHIPMENT STATUS -->
+    <section id="orders" class="bg-white rounded-3xl px-6 sm:px-10 py-10 sm:py-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="inline-block rounded-full border border-neutral-200 px-3.5 py-1 text-[11px] font-light text-neutral-500">Orders</span>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-light tracking-tight text-neutral-900">Recent shipments</h2>
+        </div>
+        <p class="text-xs sm:text-sm font-light text-neutral-500 max-w-xs leading-relaxed">
+          Click any order below to load its live tracking details.
+        </p>
+      </div>
+
+      <div class="mt-7 divide-y divide-neutral-200/80 border border-neutral-200/80 rounded-2xl bg-[#fafafa] overflow-hidden">
+        <!-- Order 1 -->
+        <button type="button" data-code="ORD-90421" class="order-row w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 text-left hover:bg-white transition">
+          <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=160&q=80" alt="Sneakers" class="w-14 h-14 object-cover rounded-xl shrink-0" />
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-normal text-neutral-900">ORD-90421</span>
+                <span class="rounded-full bg-blue-50 text-accent px-2.5 py-0.5 text-[10px] font-normal">Out for delivery</span>
+              </div>
+              <p class="text-xs font-light text-neutral-500 mt-0.5">Running Sneakers · Size 10 · 1 item</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-6">
+            <div class="sm:text-right">
+              <div class="text-xs font-normal text-neutral-900">Today, by 5:00 PM</div>
+              <div class="text-[11px] font-light text-neutral-400">Brooklyn Distribution Hub</div>
+            </div>
+            <svg class="w-4 h-4 text-neutral-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </div>
+        </button>
+
+        <!-- Order 2 -->
+        <button type="button" data-code="ORD-78215" class="order-row w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 text-left hover:bg-white transition">
+          <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=160&q=80" alt="Headphones" class="w-14 h-14 object-cover rounded-xl shrink-0" />
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-normal text-neutral-900">ORD-78215</span>
+                <span class="rounded-full bg-amber-50 text-amber-700 px-2.5 py-0.5 text-[10px] font-normal">In transit</span>
+              </div>
+              <p class="text-xs font-light text-neutral-500 mt-0.5">Wireless Headphones · Matte Black</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-6">
+            <div class="sm:text-right">
+              <div class="text-xs font-normal text-neutral-900">Dec 26, 2026</div>
+              <div class="text-[11px] font-light text-neutral-400">Newark Sorting Facility</div>
+            </div>
+            <svg class="w-4 h-4 text-neutral-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </div>
+        </button>
+
+        <!-- Order 3 -->
+        <button type="button" data-code="ORD-65098" class="order-row w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 text-left hover:bg-white transition">
+          <div class="flex items-center gap-4">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=160&q=80" alt="Watch" class="w-14 h-14 object-cover rounded-xl shrink-0" />
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-normal text-neutral-900">ORD-65098</span>
+                <span class="rounded-full bg-emerald-50 text-emerald-700 px-2.5 py-0.5 text-[10px] font-normal">Delivered</span>
+              </div>
+              <p class="text-xs font-light text-neutral-500 mt-0.5">Minimalist Watch · Silver Mesh</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-6">
+            <div class="sm:text-right">
+              <div class="text-xs font-normal text-neutral-900">Dec 21, 2026</div>
+              <div class="text-[11px] font-light text-neutral-400">Left at front porch</div>
+            </div>
+            <svg class="w-4 h-4 text-neutral-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- SHOP CATEGORIES (DARK SECTION) -->
+    <section id="categories" class="bg-surface text-white rounded-3xl px-6 sm:px-9 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="inline-block rounded-full border border-white/20 px-3.5 py-1 text-[11px] font-light text-white/70">Shop</span>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-light tracking-tight">Popular categories</h2>
+        </div>
+        <a href="#" class="inline-flex items-center gap-2 self-start sm:self-auto rounded-full border border-white/25 px-4 py-2 text-xs font-light text-white/90 hover:bg-white/10 transition">
+          <span>Browse all</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="relative overflow-hidden rounded-2xl h-64 p-5 flex flex-col justify-between group">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80" alt="Tech & Audio" class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
+          <span class="relative z-10 self-start glass rounded-full px-3 py-1 text-[10px] font-light">New arrivals</span>
+          <div class="relative z-10">
+            <h3 class="text-[15px] font-normal">Tech & Audio</h3>
+            <p class="text-xs font-light text-white/70 mt-1">Headphones, chargers & smart gear</p>
+          </div>
+        </article>
+
+        <article class="relative overflow-hidden rounded-2xl h-64 p-5 flex flex-col justify-between group">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80" alt="Apparel & Footwear" class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
+          <span class="relative z-10 self-start glass rounded-full px-3 py-1 text-[10px] font-light">Trending</span>
+          <div class="relative z-10">
+            <h3 class="text-[15px] font-normal">Apparel & Footwear</h3>
+            <p class="text-xs font-light text-white/70 mt-1">Everyday wear, sneakers & accessories</p>
+          </div>
+        </article>
+
+        <article class="relative overflow-hidden rounded-2xl h-64 p-5 flex flex-col justify-between group">
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80" alt="Home & Living" class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
+          <span class="relative z-10 self-start glass rounded-full px-3 py-1 text-[10px] font-light">Best sellers</span>
+          <div class="relative z-10">
+            <h3 class="text-[15px] font-normal">Home & Living</h3>
+            <p class="text-xs font-light text-white/70 mt-1">Minimal decor, lighting & kitchenware</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SHOPPING PERKS / FEATURES -->
+    <section id="features" class="bg-[#fafafa] rounded-3xl px-6 sm:px-10 py-10 sm:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5">
+          <span class="inline-block rounded-full border border-neutral-200 px-3.5 py-1 text-[11px] font-light text-neutral-500">
+            Why ShopTrack
+          </span>
+          <h2 class="mt-4 text-2xl sm:text-3xl font-light tracking-tight leading-tight text-neutral-900">
+            Shopping made<br />effortless & clear
+          </h2>
+          <p class="mt-3 text-sm font-light text-neutral-500 max-w-xs leading-relaxed">
+            No guessing where your package is or digging through old emails for receipts.
+          </p>
+          <img
+            src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=900&q=80"
+            alt="Delivered packages"
+            class="mt-7 w-full h-48 sm:h-52 object-cover rounded-2xl"
+          />
+        </div>
+
+        <div class="lg:col-span-7 divide-y divide-neutral-200/80">
+          <div class="flex items-start justify-between gap-4 py-5 first:pt-0 group">
+            <div class="flex gap-5 sm:gap-8">
+              <span class="text-xs font-light text-neutral-400 pt-1">01</span>
+              <div>
+                <h3 class="text-sm sm:text-[15px] font-normal text-neutral-900">Real-time package tracking</h3>
+                <p class="text-xs font-light text-neutral-500 mt-1 leading-relaxed">Instant status from warehouse pack-out to doorstep drop-off.</p>
+              </div>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center shrink-0 transition group-hover:scale-105">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
+
+          <div class="flex items-start justify-between gap-4 py-5 group">
+            <div class="flex gap-5 sm:gap-8">
+              <span class="text-xs font-light text-neutral-400 pt-1">02</span>
+              <div>
+                <h3 class="text-sm sm:text-[15px] font-normal text-neutral-900">One-click returns & exchanges</h3>
+                <p class="text-xs font-light text-neutral-500 mt-1 leading-relaxed">Generate a prepaid return label in seconds—no printing required.</p>
+              </div>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-neutral-900 text-white flex items-center justify-center shrink-0 transition group-hover:bg-accent">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
+
+          <div class="flex items-start justify-between gap-4 py-5 group">
+            <div class="flex gap-5 sm:gap-8">
+              <span class="text-xs font-light text-neutral-400 pt-1">03</span>
+              <div>
+                <h3 class="text-sm sm:text-[15px] font-normal text-neutral-900">Delivery alerts your way</h3>
+                <p class="text-xs font-light text-neutral-500 mt-1 leading-relaxed">Choose SMS, email, or push notifications for every milestone.</p>
+              </div>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-neutral-900 text-white flex items-center justify-center shrink-0 transition group-hover:bg-accent">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
+
+          <div class="flex items-start justify-between gap-4 py-5 last:pb-0 group">
+            <div class="flex gap-5 sm:gap-8">
+              <span class="text-xs font-light text-neutral-400 pt-1">04</span>
+              <div>
+                <h3 class="text-sm sm:text-[15px] font-normal text-neutral-900">Buyer protection</h3>
+                <p class="text-xs font-light text-neutral-500 mt-1 leading-relaxed">Every order is protected against loss, theft, or transit damage.</p>
+              </div>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-neutral-900 text-white flex items-center justify-center shrink-0 transition group-hover:bg-accent">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="bg-white rounded-3xl px-6 sm:px-10 py-10 sm:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-4">
+          <span class="inline-block rounded-full border border-neutral-200 px-3.5 py-1 text-[11px] font-light text-neutral-500">Help</span>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-light tracking-tight text-neutral-900">Common questions</h2>
+          <p class="mt-3 text-xs sm:text-sm font-light text-neutral-500 leading-relaxed">
+            Answers about tracking orders, returns, and delivery times.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 divide-y divide-neutral-200/80">
+          <div class="faq-item py-4 first:pt-0">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left">
+              <span class="text-sm font-normal text-neutral-900">Where do I find my order ID or tracking code?</span>
+              <span class="faq-icon text-neutral-400 text-lg font-light transition-transform duration-200">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="pt-2.5 text-xs font-light text-neutral-500 leading-relaxed">
+                Your order ID is sent in your confirmation email and SMS right after checkout.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item py-4">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left">
+              <span class="text-sm font-normal text-neutral-900">How do I return or exchange an item?</span>
+              <span class="faq-icon text-neutral-400 text-lg font-light transition-transform duration-200">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="pt-2.5 text-xs font-light text-neutral-500 leading-relaxed">
+                Returns are free within 30 days of delivery. Look up your order above and select the return option to get a prepaid QR code.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item py-4">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left">
+              <span class="text-sm font-normal text-neutral-900">What if my package says delivered but I didn't receive it?</span>
+              <span class="faq-icon text-neutral-400 text-lg font-light transition-transform duration-200">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="pt-2.5 text-xs font-light text-neutral-500 leading-relaxed">
+                Check with neighbors or your building lobby first. If it hasn't turned up within 24 hours, reach out to support and we'll send a replacement or refund.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER / ALERTS CTA -->
+    <section class="relative overflow-hidden rounded-3xl bg-surface text-white px-6 sm:px-10 py-10 sm:py-12">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-lg">
+          <h2 class="text-2xl sm:text-3xl font-light tracking-tight">Get delivery alerts & exclusive drops</h2>
+          <p class="mt-2.5 text-sm font-light text-white/70">
+            Stay updated on new arrivals, seasonal sales, and instant order notifications.
+          </p>
+        </div>
+        <form id="newsletterForm" class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+          <input
+            type="email"
+            required
+            placeholder="you@email.com"
+            class="glass rounded-full px-5 py-2.5 text-xs font-light text-white placeholder-white/55 focus:outline-none focus:border-white/50 sm:w-64"
+          />
+          <button type="submit" class="bg-white text-neutral-900 rounded-full px-6 py-2.5 text-xs font-normal hover:bg-neutral-100 transition shrink-0">
+            Subscribe
+          </button>
+        </form>
+      </div>
+      <p id="newsletterMsg" class="hidden mt-4 text-xs font-light text-emerald-300">
+        You're all set! Watch your inbox for updates and order alerts.
+      </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white rounded-3xl px-6 sm:px-10 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-neutral-200/80">
+        <div class="lg:col-span-4">
+          <a href="#" class="inline-flex items-center gap-2.5 text-neutral-900">
+            <div class="w-7 h-7 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-900">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <path d="M3 6h18M16 10a4 4 0 0 1-8 0" />
+              </svg>
+            </div>
+            <span class="text-base font-normal tracking-tight">Shop<span class="font-medium">Track</span></span>
+          </a>
+          <p class="mt-3 text-xs font-light text-neutral-500 leading-relaxed max-w-xs">
+            Your everyday storefront and live package tracker in one clean, simple experience.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="text-xs font-normal text-neutral-900 mb-3">Shop</h4>
+          <ul class="space-y-2 text-xs font-light text-neutral-500">
+            <li><a href="#categories" class="hover:text-neutral-900 transition">Tech & Audio</a></li>
+            <li><a href="#categories" class="hover:text-neutral-900 transition">Apparel</a></li>
+            <li><a href="#categories" class="hover:text-neutral-900 transition">Home & Living</a></li>
+            <li><a href="#categories" class="hover:text-neutral-900 transition">New Arrivals</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h4 class="text-xs font-normal text-neutral-900 mb-3">Customer Care</h4>
+          <ul class="space-y-2 text-xs font-light text-neutral-500">
+            <li><a href="#orders" class="hover:text-neutral-900 transition">Track an Order</a></li>
+            <li><a href="#faq" class="hover:text-neutral-900 transition">Returns & Exchanges</a></li>
+            <li><a href="#faq" class="hover:text-neutral-900 transition">Shipping Info</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h4 class="text-xs font-normal text-neutral-900 mb-3">Support</h4>
+          <ul class="space-y-2 text-xs font-light text-neutral-500">
+            <li><a href="mailto:support@shoptrack.com" class="hover:text-neutral-900 transition">support@shoptrack.com</a></li>
+            <li>+1 (800) 555-0192</li>
+            <li>Daily · 8:00 AM – 10:00 PM EST</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] font-light text-neutral-400">
+        <span>© 2026 ShopTrack. All rights reserved.</span>
+        <div class="flex items-center gap-5">
+          <a href="#" class="hover:text-neutral-700 transition">Privacy</a>
+          <a href="#" class="hover:text-neutral-700 transition">Terms</a>
+          <a href="#" class="hover:text-neutral-700 transition">Cookies</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Hero status card switcher
+    const packages = {
+      delivery: {
+        title: 'Running Sneakers',
+        status: 'Out for delivery',
+        time: 'Today, by 5:00 PM',
+        img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80',
+      },
+      transit: {
+        title: 'Wireless Headphones',
+        status: 'In transit · Newark, NJ',
+        time: 'Arrives Dec 26',
+        img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80',
+      },
+      packed: {
+        title: 'Ceramic Mug Set',
+        status: 'Packed & awaiting pickup',
+        time: 'Ships tomorrow',
+        img: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=300&q=80',
+      },
+      delivered: {
+        title: 'Minimalist Watch',
+        status: 'Delivered · Front porch',
+        time: 'Dec 21, 2026',
+        img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80',
+      },
+    };
+
+    const preview = document.getElementById('packagePreview');
+    document.querySelectorAll('.pkg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pkg-btn').forEach((b) => {
+          b.classList.remove('bg-white/25', 'text-white');
+          b.classList.add('text-white/85');
+        });
+        btn.classList.add('bg-white/25', 'text-white');
+        btn.classList.remove('text-white/85');
+
+        const data = packages[btn.dataset.pkg];
+        preview.classList.remove('fade-in');
+        void preview.offsetWidth;
+        document.getElementById('pkgTitle').textContent = data.title;
+        document.getElementById('pkgStatus').textContent = data.status;
+        document.getElementById('pkgTime').textContent = data.time;
+        document.getElementById('pkgImg').src = data.img;
+        preview.classList.add('fade-in');
+      });
+    });
+
+    // Order tracking lookup
+    const mockOrders = {
+      'ORD-90421': {
+        item: 'Running Sneakers',
+        status: 'Out for delivery',
+        location: 'Brooklyn Distribution Hub',
+        eta: 'Today, by 5:00 PM',
+        progress: 92,
+      },
+      'ORD-78215': {
+        item: 'Wireless Headphones',
+        status: 'In transit',
+        location: 'Newark Sorting Facility',
+        eta: 'Dec 26, 2026',
+        progress: 64,
+      },
+      'ORD-65098': {
+        item: 'Minimalist Watch',
+        status: 'Delivered',
+        location: 'Left at front porch',
+        eta: 'Dec 21, 2026',
+        progress: 100,
+      },
+    };
+
+    const trackingForm = document.getElementById('trackingForm');
+    const trackingInput = document.getElementById('trackingInput');
+    const trackingResult = document.getElementById('trackingResult');
+
+    function lookupCode(raw) {
+      const code = raw.trim().toUpperCase();
+      trackingResult.classList.remove('hidden', 'fade-in');
+      void trackingResult.offsetWidth;
+
+      if (!code) {
+        trackingResult.innerHTML = `<p class="text-xs font-light text-white/80">Please enter an order ID or tracking code.</p>`;
+      } else if (mockOrders[code]) {
+        const o = mockOrders[code];
+        trackingResult.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-xs font-normal tracking-wide">${code}</span>
+            <span class="rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-light">${o.status}</span>
+          </div>
+          <div class="mt-2 text-sm font-normal">${o.item}</div>
+          <div class="mt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-light text-white/75">
+            <span>${o.location}</span>
+            <span>${o.eta}</span>
+          </div>
+          <div class="mt-3 h-1 w-full rounded-full bg-white/20 overflow-hidden">
+            <div class="h-full rounded-full bg-white transition-all duration-500" style="width: ${o.progress}%"></div>
+          </div>
+        `;
+      } else {
+        trackingResult.innerHTML = `
+          <div class="text-xs font-normal">No order found for "${code}"</div>
+          <p class="mt-1 text-[11px] font-light text-white/70">Double-check the order ID or tracking code and try again.</p>
+        `;
+      }
+
+      trackingResult.classList.add('fade-in');
+    }
+
+    trackingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      lookupCode(trackingInput.value);
+    });
+
+    document.querySelectorAll('.order-row').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.dataset.code;
+        trackingInput.value = code;
+        lookupCode(code);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Newsletter form
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('newsletterMsg').classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
