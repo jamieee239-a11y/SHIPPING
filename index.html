@@ -113,6 +113,17 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Cookie gesture sheet */
+    #cookieBanner {
+      touch-action: none;
+      transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.32s ease;
+    }
+    #cookieBanner.is-dragging {
+      transition: none;
+    }
+
     /* Scroll reveal animations */
     [data-reveal] {
       opacity: 0;
@@ -133,7 +144,8 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       #siteHeader,
-      #siteHeader * {
+      #siteHeader *,
+      #cookieBanner {
         transition: none !important;
       }
       [data-reveal] {
@@ -612,11 +624,88 @@
         <div class="flex items-center gap-5">
           <a href="#" class="hover:text-neutral-700 transition">Privacy</a>
           <a href="#" class="hover:text-neutral-700 transition">Terms</a>
-          <a href="#" class="hover:text-neutral-700 transition">Cookies</a>
+          <button type="button" id="openCookiesBtn" class="hover:text-neutral-700 transition">Cookies</button>
         </div>
       </div>
     </div>
   </footer>
+
+  <!-- GESTURE-DISMISSIBLE COOKIE CONSENT BANNER -->
+  <aside
+    id="cookieBanner"
+    role="dialog"
+    aria-label="Cookie preferences"
+    class="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:bottom-6 z-50 max-w-md w-auto sm:w-full rounded-3xl bg-neutral-950/90 text-white border border-white/15 shadow-2xl backdrop-blur-2xl p-5 translate-y-[140%] opacity-0 pointer-events-none"
+  >
+    <!-- Drag handle gesture indicator -->
+    <div id="cookieDragHandle" class="flex flex-col items-center pb-3 -mt-1 cursor-grab active:cursor-grabbing select-none">
+      <span class="w-10 h-1 rounded-full bg-white/25"></span>
+      <span class="sr-only">Drag down or sideways to dismiss with essential cookies only</span>
+    </div>
+
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h3 class="text-sm font-normal tracking-tight">Cookie preferences</h3>
+        <p class="mt-1 text-xs font-light text-white/70 leading-relaxed">
+          We use essential cookies to keep order tracking running, and optional cookies to improve your experience.
+        </p>
+      </div>
+      <button
+        type="button"
+        id="cookieManageBtn"
+        class="shrink-0 rounded-full border border-white/20 px-3 py-1 text-[11px] font-light text-white/80 hover:bg-white/10 transition"
+      >
+        Manage
+      </button>
+    </div>
+
+    <!-- Expandable granular toggles -->
+    <div id="cookieSettings" class="hidden mt-4 pt-3.5 border-t border-white/10 space-y-3 text-xs font-light">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <div class="text-white font-normal">Essential</div>
+          <div class="text-[11px] text-white/55">Tracking lookup & security</div>
+        </div>
+        <span class="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] text-white/80">Always on</span>
+      </div>
+
+      <label class="flex items-center justify-between gap-3 cursor-pointer">
+        <div>
+          <div class="text-white font-normal">Analytics</div>
+          <div class="text-[11px] text-white/55">Helps us improve page speed</div>
+        </div>
+        <input id="cookieAnalytics" type="checkbox" class="accent-white w-4 h-4 rounded" checked />
+      </label>
+
+      <label class="flex items-center justify-between gap-3 cursor-pointer">
+        <div>
+          <div class="text-white font-normal">Personalization</div>
+          <div class="text-[11px] text-white/55">Category & alert recommendations</div>
+        </div>
+        <input id="cookieMarketing" type="checkbox" class="accent-white w-4 h-4 rounded" />
+      </label>
+    </div>
+
+    <div class="mt-4 flex items-center gap-2">
+      <button
+        type="button"
+        id="cookieEssentialBtn"
+        class="flex-1 rounded-full border border-white/20 py-2 text-xs font-light text-white/90 hover:bg-white/10 transition"
+      >
+        Essential only
+      </button>
+      <button
+        type="button"
+        id="cookieAcceptBtn"
+        class="flex-1 rounded-full bg-white text-neutral-950 py-2 text-xs font-normal hover:bg-neutral-100 transition"
+      >
+        Accept all
+      </button>
+    </div>
+    <p class="mt-2.5 text-center text-[10px] font-light text-white/45">
+      Tip: Swipe down or sideways on the handle to save essential only.
+    </p>
+  </aside>
 
   <script>
     // Smooth polymorphic header transition on scroll
@@ -711,6 +800,161 @@
     menuBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('hidden');
     });
+
+    // Cookie consent gesture + persistence logic
+    const COOKIE_KEY = 'shoptrack_cookie_consent';
+    const cookieBanner = document.getElementById('cookieBanner');
+    const cookieDragHandle = document.getElementById('cookieDragHandle');
+    const cookieManageBtn = document.getElementById('cookieManageBtn');
+    const cookieSettings = document.getElementById('cookieSettings');
+    const cookieAnalytics = document.getElementById('cookieAnalytics');
+    const cookieMarketing = document.getElementById('cookieMarketing');
+    const cookieAcceptBtn = document.getElementById('cookieAcceptBtn');
+    const cookieEssentialBtn = document.getElementById('cookieEssentialBtn');
+    const openCookiesBtn = document.getElementById('openCookiesBtn');
+
+    function writeConsentCookie(payload) {
+      const value = encodeURIComponent(JSON.stringify(payload));
+      const maxAge = 60 * 60 * 24 * 365;
+      document.cookie = `${COOKIE_KEY}=${value}; max-age=${maxAge}; path=/; SameSite=Lax`;
+      try {
+        localStorage.setItem(COOKIE_KEY, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function readConsent() {
+      try {
+        const saved = localStorage.getItem(COOKIE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (_) {}
+      const match = document.cookie.match(new RegExp(`(?:^|; )${COOKIE_KEY}=([^;]*)`));
+      if (match) {
+        try {
+          return JSON.parse(decodeURIComponent(match[1]));
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function applyConsent(consent) {
+      window.shopTrackConsent = consent;
+      document.dispatchEvent(new CustomEvent('shoptrack:consent', { detail: consent }));
+    }
+
+    function showCookieBanner() {
+      const current = readConsent();
+      if (current) {
+        cookieAnalytics.checked = Boolean(current.analytics);
+        cookieMarketing.checked = Boolean(current.marketing);
+      }
+      cookieBanner.classList.remove('pointer-events-none');
+      requestAnimationFrame(() => {
+        cookieBanner.style.transform = '';
+        cookieBanner.classList.remove('translate-y-[140%]', 'opacity-0');
+        cookieBanner.classList.add('translate-y-0', 'opacity-100');
+      });
+    }
+
+    function hideCookieBanner(dismissX = 0, dismissY = 140) {
+      cookieBanner.classList.remove('is-dragging', 'translate-y-0');
+      cookieBanner.style.transform = `translate3d(${dismissX}px, ${dismissY}%, 0)`;
+      cookieBanner.classList.add('opacity-0', 'pointer-events-none');
+      cookieSettings.classList.add('hidden');
+    }
+
+    function saveConsent({ analytics, marketing }, dismissX = 0) {
+      const payload = {
+        essential: true,
+        analytics: Boolean(analytics),
+        marketing: Boolean(marketing),
+        updatedAt: new Date().toISOString(),
+      };
+      writeConsentCookie(payload);
+      applyConsent(payload);
+      hideCookieBanner(dismissX, 140);
+    }
+
+    cookieManageBtn.addEventListener('click', () => {
+      const isOpen = !cookieSettings.classList.contains('hidden');
+      cookieSettings.classList.toggle('hidden', isOpen);
+      cookieManageBtn.textContent = isOpen ? 'Manage' : 'Hide';
+    });
+
+    cookieAcceptBtn.addEventListener('click', () => {
+      const customOpen = !cookieSettings.classList.contains('hidden');
+      saveConsent({
+        analytics: customOpen ? cookieAnalytics.checked : true,
+        marketing: customOpen ? cookieMarketing.checked : true,
+      });
+    });
+
+    cookieEssentialBtn.addEventListener('click', () => {
+      cookieAnalytics.checked = false;
+      cookieMarketing.checked = false;
+      saveConsent({ analytics: false, marketing: false });
+    });
+
+    openCookiesBtn.addEventListener('click', () => {
+      cookieManageBtn.textContent = 'Hide';
+      cookieSettings.classList.remove('hidden');
+      showCookieBanner();
+    });
+
+    // Pointer swipe/drag gesture on the banner to dismiss (saves essential only)
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let currentDx = 0;
+    let currentDy = 0;
+    let isDragging = false;
+
+    cookieDragHandle.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      currentDx = 0;
+      currentDy = 0;
+      cookieDragHandle.setPointerCapture(e.pointerId);
+      cookieBanner.classList.add('is-dragging');
+    });
+
+    cookieDragHandle.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      currentDx = e.clientX - dragStartX;
+      currentDy = Math.max(0, e.clientY - dragStartY);
+      const opacity = Math.max(0.35, 1 - Math.hypot(currentDx, currentDy) / 260);
+      cookieBanner.style.transform = `translate3d(${currentDx}px, ${currentDy}px, 0)`;
+      cookieBanner.style.opacity = String(opacity);
+    });
+
+    function endDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      cookieBanner.classList.remove('is-dragging');
+      cookieBanner.style.opacity = '';
+
+      const dismissedDown = currentDy > 72;
+      const dismissedSide = Math.abs(currentDx) > 110;
+
+      if (dismissedDown || dismissedSide) {
+        saveConsent(
+          { analytics: false, marketing: false },
+          dismissedSide ? Math.sign(currentDx) * 140 : 0
+        );
+      } else {
+        cookieBanner.style.transform = '';
+      }
+    }
+
+    cookieDragHandle.addEventListener('pointerup', endDrag);
+    cookieDragHandle.addEventListener('pointercancel', endDrag);
+
+    // Initialize consent state on load
+    const existingConsent = readConsent();
+    if (existingConsent) {
+      applyConsent(existingConsent);
+    } else {
+      window.setTimeout(showCookieBanner, 650);
+    }
   </script>
 </body>
 </html>
