@@ -175,15 +175,15 @@
       </a>
 
       <nav class="header-nav hidden md:flex items-center gap-7 glass rounded-full px-7 py-2.5 text-[13px] font-light text-white/90">
-        <a href="#orders" class="hover:text-white transition">My Orders</a>
+        <a href="#how-it-works" class="hover:text-white transition">How it works</a>
         <a href="#categories" class="hover:text-white transition">Shop</a>
         <a href="#features" class="hover:text-white transition">Perks</a>
         <a href="#faq" class="hover:text-white transition">Help</a>
       </nav>
 
       <div class="flex items-center gap-2">
-        <a href="#orders" class="header-cta hidden sm:inline-flex items-center gap-2 bg-white text-neutral-900 rounded-full px-5 py-2.5 text-[13px] font-normal hover:opacity-90 transition">
-          <span>View orders</span>
+        <a href="#top" class="header-cta hidden sm:inline-flex items-center gap-2 bg-white text-neutral-900 rounded-full px-5 py-2.5 text-[13px] font-normal hover:opacity-90 transition">
+          <span>Track order</span>
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
         <button id="menuBtn" aria-label="Toggle menu" class="md:hidden glass rounded-full w-10 h-10 flex items-center justify-center text-white">
@@ -194,19 +194,19 @@
 
     <!-- Mobile Menu -->
     <div id="mobileMenu" class="hidden md:hidden mx-5 mb-4 glass rounded-2xl p-4 text-white text-sm font-light space-y-3">
-      <a href="#orders" class="block hover:opacity-80">My Orders</a>
+      <a href="#how-it-works" class="block hover:opacity-80">How it works</a>
       <a href="#categories" class="block hover:opacity-80">Shop</a>
       <a href="#features" class="block hover:opacity-80">Perks</a>
       <a href="#faq" class="block hover:opacity-80">Help</a>
-      <a href="#orders" class="inline-flex items-center gap-2 bg-white text-neutral-900 rounded-full px-4 py-2 text-xs font-normal mt-1">
-        View orders
+      <a href="#top" class="inline-flex items-center gap-2 bg-white text-neutral-900 rounded-full px-4 py-2 text-xs font-normal mt-1">
+        Track order
         <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
       </a>
     </div>
   </header>
 
   <!-- HERO (Full Viewport Width & Screen Height) -->
-  <section class="relative w-full min-h-[85vh] lg:min-h-[90vh] flex flex-col justify-end overflow-hidden pt-24">
+  <section id="top" class="relative w-full min-h-[85vh] lg:min-h-[90vh] flex flex-col justify-end overflow-hidden pt-24">
     <img
       src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1800&q=80"
       alt="Online shopping lifestyle"
@@ -249,35 +249,39 @@
             </div>
           </form>
 
-          <!-- Tracking Result Card -->
+          <!-- Tracking Feedback -->
           <div id="trackingResult" class="hidden mt-4 max-w-md glass rounded-2xl p-4 text-white fade-in"></div>
         </div>
 
-        <!-- Active Package Preview Card -->
-        <div id="packagePreview" class="glass rounded-2xl p-3 flex items-center gap-4 text-white w-full sm:max-w-[340px] fade-in">
-          <img
-            id="pkgImg"
-            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80"
-            alt="Package item"
-            class="w-20 h-20 object-cover rounded-xl shrink-0"
-          />
-          <div class="pr-2 min-w-0">
-            <div id="pkgTitle" class="text-sm font-normal truncate">Running Sneakers</div>
-            <div id="pkgStatus" class="text-xs font-light text-white/75 mt-0.5">Out for delivery</div>
-            <div id="pkgTime" class="text-sm font-normal mt-2">Today, by 5:00 PM</div>
+        <!-- Generic Info Card -->
+        <div class="glass rounded-2xl p-5 text-white w-full sm:max-w-[320px] fade-in">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-normal">Global carrier coverage</div>
+              <div class="text-xs font-light text-white/70 mt-0.5">Instant updates from dispatch to doorstep</div>
+            </div>
+          </div>
+          <div class="mt-4 pt-4 border-t border-white/15 flex items-center justify-between text-xs font-light text-white/80">
+            <span>Free 30-day returns</span>
+            <span>24/7 support</span>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Status Filter Pills -->
+    <!-- Quick Category Links -->
     <div class="relative z-10 w-full">
       <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-7">
-        <div class="flex flex-wrap items-center gap-2" id="statusTabs">
-          <button data-pkg="delivery" class="pkg-btn glass bg-white/25 rounded-full px-4 py-1.5 text-xs font-light text-white transition">Out for delivery</button>
-          <button data-pkg="transit" class="pkg-btn glass rounded-full px-4 py-1.5 text-xs font-light text-white/85 hover:bg-white/20 transition">In transit</button>
-          <button data-pkg="packed" class="pkg-btn glass rounded-full px-4 py-1.5 text-xs font-light text-white/85 hover:bg-white/20 transition">Packed</button>
-          <button data-pkg="delivered" class="pkg-btn glass rounded-full px-4 py-1.5 text-xs font-light text-white/85 hover:bg-white/20 transition">Delivered</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="#categories" class="glass bg-white/20 rounded-full px-4 py-1.5 text-xs font-light text-white hover:bg-white/30 transition">All categories</a>
+          <a href="#categories" class="glass rounded-full px-4 py-1.5 text-xs font-light text-white/85 hover:bg-white/20 transition">Tech & Audio</a>
+          <a href="#categories" class="glass rounded-full px-4 py-1.5 text-xs font-light text-white/85 hover:bg-white/20 transition">Apparel</a>
+          <a href="#categories" class="glass rounded-full px-4 py-1.5 text-xs font-light text-white/85 hover:bg-white/20 transition">Home & Living</a>
         </div>
       </div>
     </div>
@@ -307,79 +311,43 @@
     </div>
   </section>
 
-  <!-- RECENT ORDERS / SHIPMENT STATUS -->
-  <section id="orders" class="w-full bg-white scroll-mt-20">
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="w-full bg-white scroll-mt-20">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4" data-reveal>
         <div>
-          <span class="inline-block rounded-full border border-neutral-200 px-3.5 py-1 text-[11px] font-light text-neutral-500">Orders</span>
-          <h2 class="mt-3 text-2xl sm:text-3xl font-light tracking-tight text-neutral-900">Recent shipments</h2>
+          <span class="inline-block rounded-full border border-neutral-200 px-3.5 py-1 text-[11px] font-light text-neutral-500">Process</span>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-light tracking-tight text-neutral-900">How tracking works</h2>
         </div>
         <p class="text-xs sm:text-sm font-light text-neutral-500 max-w-xs leading-relaxed">
-          Click any order below to load its live tracking details.
+          Follow every shipment from checkout to delivery in three simple steps.
         </p>
       </div>
 
-      <div class="mt-8 divide-y divide-neutral-200/80 border border-neutral-200/80 rounded-2xl bg-[#fafafa] overflow-hidden" data-stagger>
-        <button type="button" data-code="ORD-90421" data-reveal class="order-row w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-white transition">
-          <div class="flex items-center gap-4">
-            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=160&q=80" alt="Sneakers" class="w-14 h-14 object-cover rounded-xl shrink-0" />
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-sm font-normal text-neutral-900">ORD-90421</span>
-                <span class="rounded-full bg-blue-50 text-accent px-2.5 py-0.5 text-[10px] font-normal">Out for delivery</span>
-              </div>
-              <p class="text-xs font-light text-neutral-500 mt-0.5">Running Sneakers · Size 10 · 1 item</p>
-            </div>
-          </div>
-          <div class="flex items-center justify-between sm:justify-end gap-6">
-            <div class="sm:text-right">
-              <div class="text-xs font-normal text-neutral-900">Today, by 5:00 PM</div>
-              <div class="text-[11px] font-light text-neutral-400">Brooklyn Distribution Hub</div>
-            </div>
-            <svg class="w-4 h-4 text-neutral-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </div>
-        </button>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5" data-stagger>
+        <div data-reveal class="rounded-2xl border border-neutral-200/80 bg-[#fafafa] p-6 sm:p-7">
+          <div class="w-9 h-9 rounded-full bg-white border border-neutral-200/80 flex items-center justify-center text-xs font-normal text-neutral-900">01</div>
+          <h3 class="mt-5 text-[15px] font-normal text-neutral-900">Enter your tracking ID</h3>
+          <p class="mt-2 text-xs font-light text-neutral-500 leading-relaxed">
+            Paste the order ID or carrier tracking code from your confirmation email into the search bar above.
+          </p>
+        </div>
 
-        <button type="button" data-code="ORD-78215" data-reveal class="order-row w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-white transition">
-          <div class="flex items-center gap-4">
-            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=160&q=80" alt="Headphones" class="w-14 h-14 object-cover rounded-xl shrink-0" />
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-sm font-normal text-neutral-900">ORD-78215</span>
-                <span class="rounded-full bg-amber-50 text-amber-700 px-2.5 py-0.5 text-[10px] font-normal">In transit</span>
-              </div>
-              <p class="text-xs font-light text-neutral-500 mt-0.5">Wireless Headphones · Matte Black</p>
-            </div>
-          </div>
-          <div class="flex items-center justify-between sm:justify-end gap-6">
-            <div class="sm:text-right">
-              <div class="text-xs font-normal text-neutral-900">Dec 26, 2026</div>
-              <div class="text-[11px] font-light text-neutral-400">Newark Sorting Facility</div>
-            </div>
-            <svg class="w-4 h-4 text-neutral-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </div>
-        </button>
+        <div data-reveal class="rounded-2xl border border-neutral-200/80 bg-[#fafafa] p-6 sm:p-7">
+          <div class="w-9 h-9 rounded-full bg-white border border-neutral-200/80 flex items-center justify-center text-xs font-normal text-neutral-900">02</div>
+          <h3 class="mt-5 text-[15px] font-normal text-neutral-900">Get real-time updates</h3>
+          <p class="mt-2 text-xs font-light text-neutral-500 leading-relaxed">
+            See every scan, transit milestone, and estimated delivery window as your package moves toward you.
+          </p>
+        </div>
 
-        <button type="button" data-code="ORD-65098" data-reveal class="order-row w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-white transition">
-          <div class="flex items-center gap-4">
-            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=160&q=80" alt="Watch" class="w-14 h-14 object-cover rounded-xl shrink-0" />
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-sm font-normal text-neutral-900">ORD-65098</span>
-                <span class="rounded-full bg-emerald-50 text-emerald-700 px-2.5 py-0.5 text-[10px] font-normal">Delivered</span>
-              </div>
-              <p class="text-xs font-light text-neutral-500 mt-0.5">Minimalist Watch · Silver Mesh</p>
-            </div>
-          </div>
-          <div class="flex items-center justify-between sm:justify-end gap-6">
-            <div class="sm:text-right">
-              <div class="text-xs font-normal text-neutral-900">Dec 21, 2026</div>
-              <div class="text-[11px] font-light text-neutral-400">Left at front porch</div>
-            </div>
-            <svg class="w-4 h-4 text-neutral-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </div>
-        </button>
+        <div data-reveal class="rounded-2xl border border-neutral-200/80 bg-[#fafafa] p-6 sm:p-7">
+          <div class="w-9 h-9 rounded-full bg-white border border-neutral-200/80 flex items-center justify-center text-xs font-normal text-neutral-900">03</div>
+          <h3 class="mt-5 text-[15px] font-normal text-neutral-900">Manage returns easily</h3>
+          <p class="mt-2 text-xs font-light text-neutral-500 leading-relaxed">
+            Need a different size or refund? Start a hassle-free return within 30 days with prepaid drop-off options.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -623,7 +591,7 @@
         <div class="lg:col-span-3">
           <h4 class="text-xs font-normal text-neutral-900 mb-3">Customer Care</h4>
           <ul class="space-y-2 text-xs font-light text-neutral-500">
-            <li><a href="#orders" class="hover:text-neutral-900 transition">Track an Order</a></li>
+            <li><a href="#top" class="hover:text-neutral-900 transition">Track an Order</a></li>
             <li><a href="#faq" class="hover:text-neutral-900 transition">Returns & Exchanges</a></li>
             <li><a href="#faq" class="hover:text-neutral-900 transition">Shipping Info</a></li>
           </ul>
@@ -697,129 +665,27 @@
       revealEls.forEach((el) => observer.observe(el));
     }
 
-    // Hero status card switcher
-    const packages = {
-      delivery: {
-        title: 'Running Sneakers',
-        status: 'Out for delivery',
-        time: 'Today, by 5:00 PM',
-        img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=300&q=80',
-      },
-      transit: {
-        title: 'Wireless Headphones',
-        status: 'In transit · Newark, NJ',
-        time: 'Arrives Dec 26',
-        img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80',
-      },
-      packed: {
-        title: 'Ceramic Mug Set',
-        status: 'Packed & awaiting pickup',
-        time: 'Ships tomorrow',
-        img: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=300&q=80',
-      },
-      delivered: {
-        title: 'Minimalist Watch',
-        status: 'Delivered · Front porch',
-        time: 'Dec 21, 2026',
-        img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=300&q=80',
-      },
-    };
-
-    const preview = document.getElementById('packagePreview');
-    document.querySelectorAll('.pkg-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.pkg-btn').forEach((b) => {
-          b.classList.remove('bg-white/25', 'text-white');
-          b.classList.add('text-white/85');
-        });
-        btn.classList.add('bg-white/25', 'text-white');
-        btn.classList.remove('text-white/85');
-
-        const data = packages[btn.dataset.pkg];
-        preview.classList.remove('fade-in');
-        void preview.offsetWidth;
-        document.getElementById('pkgTitle').textContent = data.title;
-        document.getElementById('pkgStatus').textContent = data.status;
-        document.getElementById('pkgTime').textContent = data.time;
-        document.getElementById('pkgImg').src = data.img;
-        preview.classList.add('fade-in');
-      });
-    });
-
-    // Order tracking lookup
-    const mockOrders = {
-      'ORD-90421': {
-        item: 'Running Sneakers',
-        status: 'Out for delivery',
-        location: 'Brooklyn Distribution Hub',
-        eta: 'Today, by 5:00 PM',
-        progress: 92,
-      },
-      'ORD-78215': {
-        item: 'Wireless Headphones',
-        status: 'In transit',
-        location: 'Newark Sorting Facility',
-        eta: 'Dec 26, 2026',
-        progress: 64,
-      },
-      'ORD-65098': {
-        item: 'Minimalist Watch',
-        status: 'Delivered',
-        location: 'Left at front porch',
-        eta: 'Dec 21, 2026',
-        progress: 100,
-      },
-    };
-
+    // Generic tracking form handler (connect to your backend API here)
     const trackingForm = document.getElementById('trackingForm');
     const trackingInput = document.getElementById('trackingInput');
     const trackingResult = document.getElementById('trackingResult');
 
-    function lookupCode(raw) {
-      const code = raw.trim().toUpperCase();
+    trackingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = trackingInput.value.trim();
       trackingResult.classList.remove('hidden', 'fade-in');
       void trackingResult.offsetWidth;
 
       if (!code) {
         trackingResult.innerHTML = `<p class="text-xs font-light text-white/80">Please enter an order ID or tracking code.</p>`;
-      } else if (mockOrders[code]) {
-        const o = mockOrders[code];
-        trackingResult.innerHTML = `
-          <div class="flex items-center justify-between gap-3">
-            <span class="text-xs font-normal tracking-wide">${code}</span>
-            <span class="rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-light">${o.status}</span>
-          </div>
-          <div class="mt-2 text-sm font-normal">${o.item}</div>
-          <div class="mt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-light text-white/75">
-            <span>${o.location}</span>
-            <span>${o.eta}</span>
-          </div>
-          <div class="mt-3 h-1 w-full rounded-full bg-white/20 overflow-hidden">
-            <div class="h-full rounded-full bg-white transition-all duration-500" style="width: ${o.progress}%"></div>
-          </div>
-        `;
       } else {
         trackingResult.innerHTML = `
-          <div class="text-xs font-normal">No order found for "${code}"</div>
-          <p class="mt-1 text-[11px] font-light text-white/70">Double-check the order ID or tracking code and try again.</p>
+          <div class="text-xs font-normal">Checking status for "${code}"</div>
+          <p class="mt-1 text-[11px] font-light text-white/70">No shipment was found matching that code. Connect this form to your order API to display live results.</p>
         `;
       }
 
       trackingResult.classList.add('fade-in');
-    }
-
-    trackingForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      lookupCode(trackingInput.value);
-    });
-
-    document.querySelectorAll('.order-row').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const code = btn.dataset.code;
-        trackingInput.value = code;
-        lookupCode(code);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
     });
 
     // FAQ accordion
